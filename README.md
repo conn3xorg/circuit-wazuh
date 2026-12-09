@@ -159,8 +159,8 @@ On each agent, once the server is ready:
 | `admin_password` | string | Required | Password of `admin`, who signs in to the dashboard and the indexer. 8 to 64 characters of letters, digits and `. * + ? -`, with at least one uppercase letter, lowercase letter, digit and symbol. Ephemeral and sensitive. Changing it sets the new one. |
 | `api_password` | string | Required | Password of `wazuh`, the API's administrator, under the same rules. Ephemeral and sensitive. Changing it sets the new one. |
 | `enrollment_password` | string | Required | Shared secret agents present to enroll, at least 8 of letters, digits, `+`, `/`, `=`, `_` and `-`, such as the output of `openssl rand -hex 16`. Ephemeral and sensitive. |
-| `wazuh_version` | string | `"4.14.9"` | Wazuh 4.x release for the server and the agents. |
-| `filebeat_template_sha256` | string | 4.14.9's | SHA-256 of `extensions/elasticsearch/7.x/wazuh-template.json` in the Wazuh source at `wazuh_version`. |
+| `wazuh_version` | string | `"4.14.10"` | Wazuh 4.x release for the server and the agents. |
+| `filebeat_template_sha256` | string | 4.14.10's | SHA-256 of `extensions/elasticsearch/7.x/wazuh-template.json` in the Wazuh source at `wazuh_version`. |
 | `manager_address` | string | `null` | Address or name agents reach the manager on. When null, the server's address. |
 | `dashboard_address` | string | `"127.0.0.1"` | Address the dashboard listens on. |
 | `dashboard_port` | number | `443` | Port of the dashboard. |
