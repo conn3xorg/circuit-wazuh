@@ -51,7 +51,7 @@ variable "ssh_become" {
 
 variable "wazuh_version" {
   type        = string
-  default     = "4.14.9"
+  default     = "4.14.10"
   description = "Wazuh 4.x release to install on the server and the agents, without the package revision. Change filebeat_template_sha256 with it."
 
   validation {
