@@ -33,10 +33,11 @@ data "conn3x_host" "facts" {
 
 locals {
   # A host object's os stands in for the facts of a host created in the
-  # same plan, which can't be read until it exists.
+  # same plan, which can't be read until it exists. Otherwise os_family,
+  # not os_id, picks the branch, so a Debian derivative such as Linux
+  # Mint takes Debian's.
   hosts     = merge(var.server, var.agents)
-  os        = { for name, h in local.hosts : name => try(h.os, data.conn3x_host.facts[name].os_id) }
-  family    = { for name, o in local.os : name => contains(["debian", "ubuntu"], o) ? "debian" : "redhat" }
+  family    = { for name, h in local.hosts : name => try(contains(["debian", "ubuntu"], h.os) ? "debian" : "redhat", data.conn3x_host.facts[name].os_family) }
   deb_hosts = { for name, h in local.hosts : name => h if local.family[name] == "debian" }
 
   package_version = "${var.wazuh_version}-1"
